@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "ovice Helper",
+  "name": "ovice helper",
   "version": "2.0.0",
   "description": "バーチャルオフィスツール ovice のリアクション機能を拡張できる拡張機能です。オリジナルのリアクション機能に加え、任意のテキストや画像をフキダシで表示できます。Chrome / Edge で動作確認済です。",
   "minimum_chrome_version": "111",
@@ -12,7 +12,7 @@
     "128": "favicon/icon-128x128.png"
   },
   "action": {
-    "default_title": "ovice Helper",
+    "default_title": "ovice helper",
     "default_icon": {
       "16": "favicon/icon-16x16.png",
       "32": "favicon/icon-32x32.png",
