@@ -5,6 +5,7 @@ export const SELECTORS = {
   reactionsMenuButton: '[aria-label="reactions-menu"]',
   settingsButton: 'button[aria-label="settings"]',
   reactionSettingsTab: '[data-testid="reaction-settings"]',
+  spaceSettingsTab: '[data-testid="space-settings"]',
   // 設定画面の中身を見分ける目印。利用者の権限によって片方しか出ないことがある
   reactionSettingsContent: '[data-testid="personal-custom-reaction-title"], [data-testid="pinned-reactions-section"]',
   spaceSettingsContent: '[data-testid="show-menubar"], [data-testid="show-header"]',

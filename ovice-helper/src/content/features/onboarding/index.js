@@ -1,13 +1,19 @@
-// 1.3.5 より前から更新した人に、リアクションバーと入室時の動きの変更を一度だけ案内する
+// 拡張機能の版と一致する案内を、既読になるまで出す
 
-import { STORAGE_KEYS } from '../../../shared/storage-keys.js';
-import { iconUrl } from '../../shared/assets.js';
+import { onboardingClicksKey, seenOnboardingKey } from '../../../shared/storage-keys.js';
 import { createElement, placeHorizontally } from '../../shared/dom.js';
-import { loadValue, onValueChange, removeValue } from '../../shared/storage.js';
-import { openReactionSettings } from '../reaction-settings/index.js';
-import { PRESETS } from '../reactions/catalog.js';
+import { loadValue, onValueChange, saveValue } from '../../shared/storage.js';
+import { NOTICES } from './notices.js';
+import { CLOSE, isSeen } from './progress.js';
 
 const PLACE_INTERVAL_MS = 500;
+// リアクションバーとの間（矢印の分）
+const GAP = 14;
+
+const { version } = chrome.runtime.getManifest();
+const topics = NOTICES[version];
+const seenKey = seenOnboardingKey(version);
+const clicksKey = onboardingClicksKey(version);
 
 let guide = null;
 let timer = 0;
@@ -19,39 +25,50 @@ function hide() {
   guide = null;
 }
 
-function dismiss() {
-  hide();
-  removeValue(STORAGE_KEYS.showOnboarding).catch((error) =>
-    console.warn('ovice-helper: 案内の状態を保存できませんでした', error)
-  );
+/** @param {string} button 項目の id か CLOSE */
+async function recordClick(button) {
+  try {
+    const clicks = { ...(await loadValue(clicksKey)) };
+    clicks[button] = (clicks[button] ?? 0) + 1;
+    await saveValue(clicksKey, clicks);
+    if (isSeen(clicks, topics.map(({ id }) => id))) await saveValue(seenKey, true);
+  } catch (error) {
+    console.warn('ovice-helper: 案内の状態を保存できませんでした', error);
+  }
+}
+
+// 押すと今の画面では消える。既読になるまでは、次に開いたときにまた出す
+function createButton(id, label, run) {
+  const button = createElement('button', { type: 'button', dataset: { id } }, label);
+  button.addEventListener('click', () => {
+    hide();
+    recordClick(id);
+    run?.();
+  });
+  return button;
+}
+
+function createTopic({ id, title, html, action }) {
+  const topic = createElement('section', { className: 'ovh-guide-topic' });
+  topic.innerHTML = `<p class="ovh-guide-title">${title}</p>${html}`;
+  topic.append(createButton(id, action.label, action.run));
+  return topic;
 }
 
 function createGuide() {
-  const root = createElement('div', {
-    id: 'ovice-helper-guide',
-    className: 'ovh-guide',
-    attributes: { role: 'dialog', 'aria-label': 'ovice helper からのお知らせ' },
-  });
-  const hiddenIcons = PRESETS.filter((preset) => !preset.visible)
-    .map(({ icon, name }) => `<img src="${iconUrl(icon)}" alt="${name}">`)
-    .join('');
-  root.innerHTML = `
-    <p class="ovh-guide-title">リアクションを選べるようになりました</p>
-    <p>よく使う順に並べ替え、次のリアクションは最初は非表示にしました。</p>
-    <div class="ovh-guide-icons">${hiddenIcons}</div>
-    <p>「リアクション設定」の「ovice helper」で、いつでも表示に戻せます。並べ替えや、好きな画像の追加もできます。</p>
-    <p class="ovh-guide-title ovh-guide-title--next">入室時のアプリの案内を省きます</p>
-    <p>デスクトップアプリの案内を出さず、「ブラウザでの利用を継続」を自動で選びます。止めるときは、「スペース設定」の「ovice helper」でオフにしてください。</p>
-    <div class="ovh-guide-actions">
-      <button type="button" class="ovh-guide-close">閉じる</button>
-      <button type="button" class="ovh-guide-open">リアクション設定を開く</button>
-    </div>`;
-  root.querySelector('.ovh-guide-close').addEventListener('click', dismiss);
-  root.querySelector('.ovh-guide-open').addEventListener('click', () => {
-    dismiss();
-    openReactionSettings();
-  });
-  return root;
+  const header = createElement('header', { className: 'ovh-guide-header' });
+  header.innerHTML = '<p class="ovh-guide-source">拡張機能「ovice helper」からのお知らせ</p>';
+  return createElement(
+    'div',
+    {
+      id: 'ovice-helper-guide',
+      className: 'ovh-guide',
+      attributes: { role: 'dialog', 'aria-label': '拡張機能「ovice helper」からのお知らせ' },
+    },
+    header,
+    createElement('div', { className: 'ovh-guide-topics' }, ...topics.map(createTopic)),
+    createElement('footer', { className: 'ovh-guide-footer' }, createButton(CLOSE, '閉じる'))
+  );
 }
 
 // リアクションバーの上に置く。バーがまだないときは、出るまで待つ
@@ -67,7 +84,9 @@ function place() {
   const last = buttons[buttons.length - 1].getBoundingClientRect();
   // 折り返して 2 行になったときは、先頭のボタンを指す
   placeHorizontally(guide, (first.left + (first.top === last.top ? last.right : first.right)) / 2);
-  guide.style.bottom = `${window.innerHeight - first.top + 14}px`;
+  guide.style.bottom = `${window.innerHeight - first.top + GAP}px`;
+  // 低い画面でも、見出しと「閉じる」が隠れないようにする
+  guide.style.maxHeight = `${first.top - GAP - 8}px`;
 }
 
 function show() {
@@ -79,7 +98,9 @@ function show() {
 }
 
 export async function start() {
-  // ほかのタブで閉じたときは、こちらも閉じる
-  onValueChange(STORAGE_KEYS.showOnboarding, (value) => (value ? show() : hide()));
-  if (await loadValue(STORAGE_KEYS.showOnboarding)) show();
+  if (!topics) return;
+  const update = (seen) => (seen ? hide() : show());
+  // ほかのタブで既読になったときは、こちらも閉じる
+  onValueChange(seenKey, update);
+  update(await loadValue(seenKey));
 }

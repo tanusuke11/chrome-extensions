@@ -1,8 +1,7 @@
 // 「リアクション設定」に出す「ovice helper」の欄
 
-import { waitForElement } from '../../shared/dom.js';
 import { SELECTORS } from '../../shared/ovice-page.js';
-import { mountSettingsSection } from '../../shared/settings-section.js';
+import { mountSettingsSection, openSettingsSection } from '../../shared/settings-section.js';
 import { messageSound } from '../reactions/message-sound.js';
 import { reactionStore } from '../reactions/store.js';
 import { ICONS } from './icons.js';
@@ -120,11 +119,5 @@ export async function start() {
   mountSettingsSection({ contentSelector: SELECTORS.reactionSettingsContent, create: createSection });
 }
 
-/** ovice の設定画面を開き、「ovice helper」の欄まで移動する */
-export async function openReactionSettings() {
-  const findTab = () => document.querySelector(SELECTORS.reactionSettingsTab);
-  if (!findTab()) document.querySelector(SELECTORS.settingsButton)?.click();
-  (await waitForElement(findTab))?.click();
-  const section = await waitForElement(() => document.getElementById(SECTION_ID));
-  section?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-}
+export const openReactionSettings = () =>
+  openSettingsSection({ tabSelector: SELECTORS.reactionSettingsTab, sectionId: SECTION_ID });

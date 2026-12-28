@@ -1,6 +1,8 @@
 /* 更新した人への案内 */
 .ovh-guide {
   position: fixed;
+  display: flex;
+  flex-direction: column;
   z-index: 1000;
   box-sizing: border-box;
   width: 320px;
@@ -31,8 +33,21 @@
   font-size: 15px;
   font-weight: 600;
 }
-.ovh-guide .ovh-guide-title--next {
+.ovh-guide-header {
+  font-size: 12px;
+}
+.ovh-guide .ovh-guide-source {
+  font-weight: 600;
+}
+.ovh-guide-topics {
+  min-height: 0;
   margin-top: 12px;
+  overflow-y: auto;
+}
+.ovh-guide-topic + .ovh-guide-topic {
+  margin-top: 12px;
+}
+.ovh-guide-topic {
   padding-top: 12px;
   border-top: 1px solid rgb(255 255 255 / 30%);
 }
@@ -49,25 +64,31 @@
   width: 24px;
   height: 24px;
 }
-.ovh-guide-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 12px;
-}
 .ovh-guide button {
   padding: 6px 12px;
   border: 1px solid white;
   border-radius: 6px;
   font: inherit;
   font-weight: 600;
-  color: white;
-  background: transparent;
-  cursor: pointer;
-}
-.ovh-guide .ovh-guide-open {
   color: #0f5987;
   background: white;
+  cursor: pointer;
+}
+.ovh-guide-topic:last-child {
+  padding-bottom: 12px;
+}
+.ovh-guide-topic button {
+  display: block;
+  margin: 8px 0 0 auto;
+}
+.ovh-guide-footer {
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 30%);
+  text-align: right;
+}
+.ovh-guide .ovh-guide-footer button {
+  color: white;
+  background: transparent;
 }
 .ovh-guide button:focus-visible {
   outline: 2px solid #9ad0ff;

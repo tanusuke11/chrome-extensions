@@ -8,7 +8,12 @@ const versioned = (name) => `${STORAGE_VERSION}/${name}`;
 export const STORAGE_KEYS = {
   reactions: versioned('reactions'),
   messageSound: versioned('messageSound'),
-  showOnboarding: versioned('showReactionBarGuide'),
   skipDesktopAppPrompt: versioned('skipDesktopAppPrompt'),
   showCoordinateUrl: versioned('showCoordinateUrl'),
 };
+
+/** 案内の既読。保存データの版ではなく、案内を出した拡張機能の版ごとに残す */
+export const seenOnboardingKey = (extensionVersion) => `${extensionVersion}/seenOnboarding`;
+
+/** 案内のボタンを押した回数 */
+export const onboardingClicksKey = (extensionVersion) => `${extensionVersion}/onboardingClicks`;

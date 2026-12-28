@@ -1,10 +1,12 @@
 // 「スペース設定」に出す「ovice helper」の欄。オン・オフの設定を足すときは TOGGLES に加える
 
 import { SELECTORS } from '../../shared/ovice-page.js';
-import { mountSettingsSection } from '../../shared/settings-section.js';
+import { mountSettingsSection, openSettingsSection } from '../../shared/settings-section.js';
 import { loadValue, onValueChange, saveValue } from '../../shared/storage.js';
 import { coordinateUrl } from './coordinate-url.js';
 import { desktopAppPrompt } from './desktop-app-prompt.js';
+
+const SECTION_ID = 'ovice-helper-space-settings';
 
 /**
  * @typedef {object} Toggle
@@ -44,7 +46,7 @@ const createToggle = ({ key, label, note }) => `
 
 function createSection() {
   section = document.createElement('section');
-  section.id = 'ovice-helper-space-settings';
+  section.id = SECTION_ID;
   section.className = 'ovh-settings';
   section.innerHTML = `
     <p class="ovh-settings-title">ovice helper</p>
@@ -83,3 +85,6 @@ export function start() {
   });
   mountSettingsSection({ contentSelector: SELECTORS.spaceSettingsContent, create: createSection });
 }
+
+export const openSpaceSettings = () =>
+  openSettingsSection({ tabSelector: SELECTORS.spaceSettingsTab, sectionId: SECTION_ID });

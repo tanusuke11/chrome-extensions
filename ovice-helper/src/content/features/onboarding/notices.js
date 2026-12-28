@@ -1,0 +1,40 @@
+// 案内の文面。キーは拡張機能の版（manifest.json の version）で、同じ版のときだけ出す
+
+import { iconUrl } from '../../shared/assets.js';
+import { openReactionSettings } from '../reaction-settings/index.js';
+import { PRESETS } from '../reactions/catalog.js';
+import { openSpaceSettings } from '../space-settings/index.js';
+
+/**
+ * @typedef {object} Topic 案内の 1 項目
+ * @property {string} id 押した回数を保存するときの名前
+ * @property {string} title
+ * @property {string} html
+ * @property {{ label: string, run: () => void }} action 項目ごとの導線
+ */
+
+const hiddenIcons = PRESETS.filter((preset) => !preset.visible)
+  .map(({ icon, name }) => `<img src="${iconUrl(icon)}" alt="${name}">`)
+  .join('');
+
+/** @type {Record<string, Topic[]>} */
+export const NOTICES = {
+  '2.0.0': [
+    {
+      id: 'reactionSettings',
+      title: 'リアクションを選べるようになりました',
+      html: `
+        <p>よく使う順に並べ替え、次のリアクションは最初は非表示にしました。</p>
+        <div class="ovh-guide-icons">${hiddenIcons}</div>
+        <p>「リアクション設定」の「ovice helper」で、いつでも表示に戻せます。並べ替えや、好きな画像の追加もできます。</p>`,
+      action: { label: 'リアクション設定を開く', run: openReactionSettings },
+    },
+    {
+      id: 'spaceSettings',
+      title: '入室時のアプリの案内を省きます',
+      html: `
+        <p>デスクトップアプリの案内を出さず、「ブラウザでの利用を継続」を自動で選びます。止めるときは、「スペース設定」の「ovice helper」でオフにしてください。</p>`,
+      action: { label: 'スペース設定を開く', run: openSpaceSettings },
+    },
+  ],
+};

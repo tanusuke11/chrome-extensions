@@ -1,4 +1,4 @@
-import { onDomChange } from './dom.js';
+import { onDomChange, waitForElement } from './dom.js';
 import { SELECTORS } from './ovice-page.js';
 
 /**
@@ -21,4 +21,16 @@ export function mountSettingsSection({ contentSelector, create }) {
     section ??= create();
     container.append(section);
   });
+}
+
+/**
+ * ovice の設定画面を開き、独自の欄まで移動する
+ * @param {{ tabSelector: string, sectionId: string }} options
+ */
+export async function openSettingsSection({ tabSelector, sectionId }) {
+  const findTab = () => document.querySelector(tabSelector);
+  if (!findTab()) document.querySelector(SELECTORS.settingsButton)?.click();
+  (await waitForElement(findTab))?.click();
+  const section = await waitForElement(() => document.getElementById(sectionId));
+  section?.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
