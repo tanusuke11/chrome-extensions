@@ -1,0 +1,9 @@
+{
+  "name": "ovice-helper",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "package": "rm -f ../ovice-helper.zip && zip -rqX ../ovice-helper.zip manifest.json src icon favicon -x '*.DS_Store'"
+  }
+}

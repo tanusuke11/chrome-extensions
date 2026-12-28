@@ -1,28 +1,18 @@
 {
-  "name": "oVice Helper",
-  "description": "バーチャルオフィスツール oVice のリアクション機能を拡張できる拡張機能です。オリジナルのリアクション機能に加え、任意のテキストや画像をフキダシで表示できます。Chrome / Edge で動作確認済です。",
-  "version": "1.3.4",
   "manifest_version": 3,
-  "permissions": [],
-  "background": {
-    "service_worker": "background.js"
+  "name": "ovice Helper",
+  "version": "1.3.4",
+  "description": "バーチャルオフィスツール ovice のリアクション機能を拡張できる拡張機能です。オリジナルのリアクション機能に加え、任意のテキストや画像をフキダシで表示できます。Chrome / Edge で動作確認済です。",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "favicon/icon-16x16.png",
+    "32": "favicon/icon-32x32.png",
+    "48": "favicon/icon-48x48.png",
+    "128": "favicon/icon-128x128.png"
   },
-  "content_scripts": [
-    {
-      "js": ["contentScript/_loader.js"],
-      "css": ["contentScript/style.css"],
-      "matches": ["https://app.ovice.com/*","https://*.ovice.in/*"]
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": ["contentScript/main.js"],
-      "matches": ["https://app.ovice.com/*","https://*.ovice.in/*"]
-    }
-  ],
   "action": {
-    "default_title": "oVice Helper",
-    "default_popup": "popup.html",
+    "default_title": "ovice Helper",
     "default_icon": {
       "16": "favicon/icon-16x16.png",
       "32": "favicon/icon-32x32.png",
@@ -30,10 +20,22 @@
       "128": "favicon/icon-128x128.png"
     }
   },
-  "icons": {
-    "16": "favicon/icon-16x16.png",
-    "32": "favicon/icon-32x32.png",
-    "48": "favicon/icon-48x48.png",
-    "128": "favicon/icon-128x128.png"
-  }
+  "content_scripts": [
+    {
+      "matches": ["https://app.ovice.com/*", "https://*.ovice.in/*"],
+      "js": ["src/page/bridge.js"],
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://app.ovice.com/*", "https://*.ovice.in/*"],
+      "js": ["src/content/loader.js"],
+      "css": ["src/styles/menu-bar.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/*", "src/shared/*", "icon/*"],
+      "matches": ["https://app.ovice.com/*", "https://*.ovice.in/*"]
+    }
+  ]
 }

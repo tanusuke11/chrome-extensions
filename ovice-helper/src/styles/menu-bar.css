@@ -1,0 +1,172 @@
+/* メニューバーに足す部品 */
+.ovh-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  margin: 0 0 0 -6px;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  color: black;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+}
+.ovh-reaction > img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.ovh-divider {
+  width: 1px;
+  height: 36px;
+  background-color: #ddd;
+}
+
+/* サイズの選択 */
+.ovh-size-letter {
+  stroke: #9aa0a6;
+  stroke-width: 1.8;
+}
+.ovh-size-letter[data-selected] {
+  stroke: #0f5987;
+  stroke-width: 2.8;
+}
+.ovh-size-options {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  /* アイコンとの間をマウスが通っても外れないように、余白も含めて 1 つの枠にする */
+  padding: 8px 12px 12px;
+  transform: translateX(-50%);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s, visibility 0.15s;
+}
+.ovh-size-options[data-show] {
+  visibility: visible;
+  opacity: 1;
+}
+.ovh-size-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  color: #1f1f1f;
+  background-color: white;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.ovh-size-option:hover {
+  transform: scale(1.1);
+}
+.ovh-size-option[data-selected] {
+  color: white;
+  background-color: #0f5987;
+}
+
+/* テキストと画像の入力 */
+.ovh-text-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -6px;
+}
+.ovh-text {
+  width: 8em;
+  height: auto;
+  padding: 4px;
+  border-radius: 4px;
+  font-family: inherit;
+  letter-spacing: inherit;
+  color: #aaa;
+  resize: none;
+}
+.ovh-text--active {
+  color: #333;
+}
+.ovh-image-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -6px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.ovh-image-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: url('chrome-extension://__MSG_@@extension_id__/icon/clip.png') center / 24px no-repeat;
+}
+.ovh-image-preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: black;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.ovh-image-preview:hover::after {
+  opacity: 0.3;
+}
+.ovh-image-preview > img {
+  width: 100%;
+  height: auto;
+  margin: auto;
+  background-color: white;
+}
+.ovh-image-preview > img:not([src]) {
+  display: none;
+}
+
+/* ツールチップ */
+.ovh-tooltip {
+  position: fixed;
+  z-index: 2147483647;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: white;
+  background-color: #333;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ovh-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% + var(--arrow-offset, 0px));
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #333;
+}
+.ovh-tooltip[data-show] {
+  opacity: 1;
+}
