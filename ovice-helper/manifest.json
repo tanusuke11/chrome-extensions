@@ -20,6 +20,10 @@
       "128": "favicon/icon-128x128.png"
     }
   },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
   "content_scripts": [
     {
       "matches": ["https://app.ovice.com/*"],
@@ -34,7 +38,7 @@
     {
       "matches": ["https://app.ovice.com/*", "https://*.ovice.in/*"],
       "js": ["src/content/loader.js"],
-      "css": ["src/styles/menu-bar.css", "src/styles/settings.css"]
+      "css": ["src/styles/menu-bar.css", "src/styles/settings.css", "src/styles/onboarding.css"]
     }
   ],
   "web_accessible_resources": [

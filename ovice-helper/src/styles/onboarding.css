@@ -1,0 +1,75 @@
+/* 更新した人への案内 */
+.ovh-guide {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: 320px;
+  max-width: calc(100vw - 16px);
+  padding: 16px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: white;
+  background: #0f5987;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+.ovh-guide::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% + var(--arrow-offset, 0px));
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #0f5987;
+}
+.ovh-guide p {
+  margin: 0;
+}
+.ovh-guide .ovh-guide-title {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ovh-guide .ovh-guide-title--next {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 30%);
+}
+.ovh-guide-icons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 6px;
+  background: white;
+}
+.ovh-guide-icons img {
+  width: 24px;
+  height: 24px;
+}
+.ovh-guide-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ovh-guide button {
+  padding: 6px 12px;
+  border: 1px solid white;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+}
+.ovh-guide .ovh-guide-open {
+  color: #0f5987;
+  background: white;
+}
+.ovh-guide button:focus-visible {
+  outline: 2px solid #9ad0ff;
+  outline-offset: 2px;
+}
