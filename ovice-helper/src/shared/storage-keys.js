@@ -2,4 +2,6 @@
 export const STORAGE_KEYS = {
   reactions: 'reactions',
   messageSound: 'messageSound',
+  skipDesktopAppPrompt: 'skipDesktopAppPrompt',
+  showCoordinateUrl: 'showCoordinateUrl',
 };

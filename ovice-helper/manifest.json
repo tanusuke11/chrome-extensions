@@ -22,6 +22,11 @@
   },
   "content_scripts": [
     {
+      "matches": ["https://app.ovice.com/*"],
+      "js": ["src/content/restore-position.js"],
+      "run_at": "document_start"
+    },
+    {
       "matches": ["https://app.ovice.com/*", "https://*.ovice.in/*"],
       "js": ["src/page/bridge.js"],
       "world": "MAIN"
