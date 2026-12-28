@@ -1,6 +1,35 @@
-# ovice Helper
+# ovice helper
 
 A Chrome / Edge extension that adds a customizable reaction bar, text and image bubbles, and a few convenience settings to [ovice](https://www.ovice.com/). This is an unofficial extension and is not affiliated with oVice, Inc.
+
+## Release notes
+
+### 2.0.0
+
+Changes since 1.3.4.
+
+**New**
+
+- Choose which reactions appear in the bar, reorder them, and add your own images, in the "ovice helper" section of ovice's reaction settings.
+- Choose a sound for each reaction, and one for text and images. These replace the single sound menu in the menu bar.
+- Skip the desktop app prompt when entering a space. On by default.
+- Show coordinates such as `@1500,100` in the URL instead of `@pos-xxxxxxx`. On by default, except in meeting rooms.
+- Send text with Cmd + Enter on a Mac, in addition to Ctrl + Enter.
+- Show a notice about what changed after an update, with a "New" label on the related settings tabs.
+
+The desktop app prompt and coordinate settings are in the "ovice helper" section of ovice's space settings.
+
+**Changed**
+
+- Reactions are in a new default order. The X, drum, and kusa reactions are hidden at first.
+- The bubble size has two options, small and large, instead of three, and the icon shows which one is selected.
+- The exclamation and kusa images have a transparent background.
+- Requires Chrome or Edge 111 or later, and the `storage` permission to save settings.
+
+**Fixed**
+
+- Text keeps the line breaks shown in the input box, except for long text that would not fit in the bubble.
+- Images and text are scaled to fit in the bubble instead of being cut off.
 
 ## Structure
 
@@ -57,3 +86,9 @@ Version 1.3.4 and earlier load the files in `icon/` and `image/` directly from t
 npm test          # Run the unit tests
 npm run package   # Create ../ovice-helper.zip for the Chrome Web Store
 ```
+
+To release a new version:
+
+1. Update `version` in `manifest.json` and add the changes to "Release notes".
+2. If users need to know about a change, add a notice (see "Common changes").
+3. Run the tests, create the zip, and upload it to the Chrome Web Store.
