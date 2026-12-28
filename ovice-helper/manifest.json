@@ -29,7 +29,7 @@
     {
       "matches": ["https://app.ovice.com/*", "https://*.ovice.in/*"],
       "js": ["src/content/loader.js"],
-      "css": ["src/styles/menu-bar.css"]
+      "css": ["src/styles/menu-bar.css", "src/styles/settings.css"]
     }
   ],
   "web_accessible_resources": [
