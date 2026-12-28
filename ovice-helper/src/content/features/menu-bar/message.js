@@ -9,10 +9,12 @@ const soundAttribute = (sound) => `data-custom-icon-name="${sound}"`;
 
 const atLeastOne = (value) => Math.max(1, value);
 
-/** @param {{ image: string, sound: string, width: number, height: number }} reaction */
-export function buildReactionMessage({ image, sound, width, height }, size) {
-  const ratio = size.reaction / Math.max(width, height);
-  const style = `width:${atLeastOne(Math.round(width * ratio))}px;height:${atLeastOne(Math.round(height * ratio))}px;`;
+/** @param {{ image: string, sound: string, width: number, height: number, scale?: number }} reaction */
+export function buildReactionMessage({ image, sound, width, height, scale = 1 }, size) {
+  const ratio = (size.reaction * scale) / Math.max(width, height);
+  // 高さが 72px を超えると「続きを表示」が出るため、画像の下に文字の分の余白が付かないようにする。
+  // 吹き出しには最小の幅があるため、小さい画像は中央に寄せる
+  const style = `display:block;margin:0 auto;width:${atLeastOne(Math.round(width * ratio))}px;height:${atLeastOne(Math.round(height * ratio))}px;`;
   return `<span class="break-space"><img ${soundAttribute(sound)} style="${style}" src="${image}" /></span>`;
 }
 
@@ -28,6 +30,10 @@ export function buildImageMessage({ src, naturalWidth, naturalHeight }, { size, 
 
 // line-height は ovice に取り除かれるため、font でまとめて指定する
 const fontStyle = (fontSize) => `font:${fontSize}px/1.2 sans-serif;font-family:inherit`;
+
+// 黒い縁の白い文字。暗い背景でも、白い吹き出しでも読める。-webkit-text-stroke は ovice に取り除かれるため、影を 8 方向に重ねる
+const OUTLINE_OFFSETS = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
+const OUTLINE_STYLE = `;color:#fff;text-shadow:${OUTLINE_OFFSETS.map(([x, y]) => `${x}px ${y}px 0 #000`).join(',')}`;
 
 /**
  * 吹き出しに収まる、いちばん大きい文字の大きさを探す
@@ -54,8 +60,9 @@ function findFontSize(html, maxFontSize, { wrap }) {
 /**
  * @param {string} text 入力した文字
  * @param {string[]} lines 入力欄に見えている行
+ * @param {{ size: object, sound: string, outlined?: boolean }} options outlined: 黒い縁の白い文字にするか
  */
-export function buildTextMessage(text, lines, { size, sound }) {
+export function buildTextMessage(text, lines, { size, sound, outlined = false }) {
   // ovice は改行文字を無視するため、br で区切る
   let html = lines.join('<br>');
   let fontSize = findFontSize(html, size.font, { wrap: false });
@@ -66,5 +73,5 @@ export function buildTextMessage(text, lines, { size, sound }) {
   }
   // 音の指定は img にしか付けられない（ほかのタグでは ovice に取り除かれる）ため、見えない img を添える
   const soundTag = `<img ${soundAttribute(sound)} style="display:none">`;
-  return `<div class="break-space" style="${fontStyle(fontSize)}">${html}${soundTag}</div>`;
+  return `<div class="break-space" style="${fontStyle(fontSize)}${outlined ? OUTLINE_STYLE : ''}">${html}${soundTag}</div>`;
 }

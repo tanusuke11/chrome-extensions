@@ -6,8 +6,13 @@ const size = { reaction: 64, image: { width: 174, height: 72 } };
 
 test('リアクションは、長いほうの辺を選んだ大きさに合わせる', () => {
   const html = buildReactionMessage({ image: 'a.png', sound: 'love', width: 128, height: 64 }, size);
-  assert.match(html, /width:64px;height:32px;/);
+  assert.match(html, /display:block;margin:0 auto;width:64px;height:32px;/);
   assert.match(html, /data-custom-icon-name="love"/);
+});
+
+test('倍率を指定したリアクションは、その分大きくする', () => {
+  const html = buildReactionMessage({ image: 'a.png', sound: 'love', width: 1, height: 1, scale: 1.125 }, size);
+  assert.match(html, /width:72px;height:72px;/);
 });
 
 test('画像は、縦横比を保って吹き出しに収める', () => {

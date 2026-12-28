@@ -35,3 +35,12 @@ export const readDeviceSettings = () => readLocalStorage('deviceSettings') ?? {}
 
 /** 最後にいた場所。全タブで共有される */
 export const readAvatarPosition = () => readLocalStorage('avatar-position');
+
+/**
+ * ミーティングルームの中か。中では、送った文字は吹き出しにならず、暗い背景に重なって出る。
+ * マップ上のミーティングスペースでは白い吹き出しにも出るため、含めない
+ */
+export function isInMeetingRoom(saved = readAvatarPosition(), pathname = window.location.pathname) {
+  const space = pathname.match(/^\/ws\/([^/]+)/)?.[1];
+  return Boolean(space && saved?.domain === space && saved.position?.roomId);
+}

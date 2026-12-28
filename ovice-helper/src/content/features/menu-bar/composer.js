@@ -3,7 +3,7 @@
 import { iconUrl } from '../../shared/assets.js';
 import { createElement } from '../../shared/dom.js';
 import { readAsDataUrl } from '../../shared/files.js';
-import { sendMessage } from '../../shared/ovice-page.js';
+import { isInMeetingRoom, sendMessage } from '../../shared/ovice-page.js';
 import { messageSound } from '../reactions/message-sound.js';
 import { getDisplayedLines } from './displayed-lines.js';
 import { buildImageMessage, buildTextMessage } from './message.js';
@@ -32,7 +32,7 @@ export function createComposer() {
 
   const hasImage = () => preview.hasAttribute('src');
   const send = () => {
-    const options = { size: getSize(), sound: messageSound.value };
+    const options = { size: getSize(), sound: messageSound.value, outlined: isInMeetingRoom() };
     sendMessage(hasImage() ? buildImageMessage(preview, options) : buildTextMessage(textarea.value, getDisplayedLines(textarea), options));
   };
 

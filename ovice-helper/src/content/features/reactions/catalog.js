@@ -4,7 +4,7 @@ import { iconUrl } from '../../shared/assets.js';
 
 // 相手の画面にも表示されるため、公開 URL を使う。版はタグで固定する
 const REACTION_IMAGE_BASE_URL =
-  'https://raw.githubusercontent.com/tanusuke11/chrome-extensions-assets/v2/ovice-helper/reactions/';
+  'https://raw.githubusercontent.com/tanusuke11/chrome-extensions-assets/v9/ovice-helper/reactions/';
 
 // ovice のカスタムリアクションで使える音。キーは ovice 側の名前と同じにする
 export const SOUNDS = {
@@ -24,15 +24,16 @@ export const SOUNDS = {
 };
 
 // よく使う順。visible: 初期表示。あまり使わないものは、最初は隠しておく
+// scale: 送る大きさの倍率。大サイズの 64px が、吹き出しの高さ 72px に収まる 1.125 まで
 export const PRESETS = [
-  { id: 'good', name: 'いいね', icon: 'good.png', image: 'good.png', sound: 'sword', visible: true },
-  { id: 'love', name: 'ハート', icon: 'love.png', image: 'love.png', sound: 'love', visible: true },
-  { id: 'sweat', name: '汗', icon: 'sweat.png', image: 'sweat.gif', sound: 'love', visible: true },
-  { id: 'exclamation', name: 'びっくり', icon: 'exclamation.png', image: 'exclamation.png', sound: 'sword', visible: true },
-  { id: 'question', name: 'はてな', icon: 'question.png', image: 'question.png', sound: 'love', visible: true },
-  { id: 'clap', name: '拍手', icon: 'clap.png', image: 'clap.png', sound: 'clapping', visible: true },
-  { id: 'tada', name: 'クラッカー', icon: 'tada.png', image: 'tada.png', sound: 'tada', visible: true },
-  { id: 'hand', name: '挙手', icon: 'hand.png', image: 'hand.png', sound: 'sword', visible: true },
+  { id: 'good', name: 'いいね', icon: 'good.png', image: 'good-animated.png', sound: 'positive', visible: true, scale: 1.125 },
+  { id: 'love', name: 'ハート', icon: 'love.png', image: 'love-animated.png', sound: 'love', visible: true, scale: 1.125 },
+  { id: 'sweat', name: '汗', icon: 'sweat.png', image: 'sweat.gif', sound: 'haha', visible: true },
+  { id: 'exclamation', name: 'びっくり', icon: 'exclamation.png', image: 'exclamation.png', sound: 'surprised', visible: true },
+  { id: 'question', name: 'はてな', icon: 'question.png', image: 'question-animated.png', sound: 'love', visible: true, scale: 1.125 },
+  { id: 'clap', name: '拍手', icon: 'clap.png', image: 'clap-animated.png', sound: 'clapping', visible: true, scale: 1.125 },
+  { id: 'tada', name: 'クラッカー', icon: 'tada.png', image: 'tada-animated.png', sound: 'tada', visible: true, scale: 1.125 },
+  { id: 'hand', name: '挙手', icon: 'hand.png', image: 'hand-animated.png', sound: 'sword', visible: true, scale: 1.125 },
   { id: 'nope', name: 'バツ', icon: 'nope.png', image: 'nope.png', sound: 'negative_nope', visible: false },
   { id: 'drum', name: 'ドラム', icon: 'drum.png', image: 'drum.png', sound: 'drum', visible: false },
   { id: 'kusa', name: '草', icon: 'kusa.png', image: 'kusa.png', sound: 'drum', visible: false },
@@ -51,7 +52,7 @@ export function describeReaction(item) {
     return { id, sound, name, icon: image, image, width, height };
   }
   const preset = findPreset(id);
-  return { id, sound, name: preset.name, icon: iconUrl(preset.icon), image: REACTION_IMAGE_BASE_URL + preset.image, width: 1, height: 1 };
+  return { id, sound, name: preset.name, icon: iconUrl(preset.icon), image: REACTION_IMAGE_BASE_URL + preset.image, width: 1, height: 1, scale: preset.scale };
 }
 
 /**

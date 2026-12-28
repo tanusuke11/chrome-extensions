@@ -1,0 +1,9 @@
+/* ミーティング中に、画面の右下に重なって出る文字。暗い背景でも読めるよう、黒い縁の白い文字にする。
+   同じ文字がマップの白い吹き出しにも出ることがあるため、送る文字ではなく、表示する側で変える。
+   縁は features/menu-bar/message.js の OUTLINE_STYLE とそろえる */
+[data-testid='meeting-room-reaction-overlay'] .break-space {
+  color: white;
+  text-shadow:
+    -1px -1px 0 black, 0 -1px 0 black, 1px -1px 0 black, -1px 0 0 black,
+    1px 0 0 black, -1px 1px 0 black, 0 1px 0 black, 1px 1px 0 black;
+}

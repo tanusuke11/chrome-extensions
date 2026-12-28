@@ -23,6 +23,9 @@ The desktop app prompt and coordinate settings are in the "ovice helper" section
 
 - Reactions are in a new default order. The X, drum, and kusa reactions are hidden at first.
 - The bubble size has two options, small and large, instead of three, and the icon shows which one is selected.
+- The thumbs-up, heart, question mark, clap, party popper, and raised hand are animated.
+- The reaction buttons in the bar are slightly larger.
+- Text shown over the dark background in meetings is white with a black outline. Outside meeting rooms, only people with this extension see the outline. Text in speech bubbles stays black.
 - The exclamation and kusa images have a transparent background.
 - Requires Chrome or Edge 111 or later, and the `storage` permission to save settings.
 
