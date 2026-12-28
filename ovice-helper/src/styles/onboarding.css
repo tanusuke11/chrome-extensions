@@ -94,3 +94,33 @@
   outline: 2px solid #9ad0ff;
   outline-offset: 2px;
 }
+
+/* 設定のタブに付ける「New」。文字の右に、左向きの吹き出しで出す */
+html[data-ovh-new~='reactionSettings'] [data-testid='reaction-settings']::after,
+html[data-ovh-new~='spaceSettings'] [data-testid='space-settings']::after {
+  content: 'New';
+  position: absolute;
+  top: 50%;
+  /* 幅が狭く、アイコンだけのときは、アイコンにかからないよう外に出す */
+  left: max(32px, 100% - 42px);
+  transform: translateY(-50%);
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  color: white;
+  background: #0f5987;
+  pointer-events: none;
+}
+html[data-ovh-new~='reactionSettings'] [data-testid='reaction-settings']::before,
+html[data-ovh-new~='spaceSettings'] [data-testid='space-settings']::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: max(24px, 100% - 50px);
+  transform: translateY(-50%);
+  border: 4px solid transparent;
+  border-right-color: #0f5987;
+  pointer-events: none;
+}

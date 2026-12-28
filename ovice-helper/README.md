@@ -9,7 +9,7 @@ Plain ES modules with no build step or dependencies.
 ```
 manifest.json
 src/
-  background/            Service worker. Marks the update notice as seen on a new install
+  background/            Service worker. Saves the version at the first install
   page/bridge.js         The only script that runs in the page's own world. Calls window.ovice
   content/
     loader.js            Entry point. Imports main.js, since content scripts cannot use static imports
@@ -22,7 +22,7 @@ src/
       reactions/         Built-in reactions, the saved list, and the sound for text and images
       reaction-settings/ "ovice helper" section in ovice's reaction settings
       space-settings/    "ovice helper" section in ovice's space settings
-      onboarding/        Notice for the current extension version, shown until it is marked as read
+      onboarding/        Notices about changes in each version, shown until they are marked as read
   shared/                Storage keys used by both the service worker and content scripts
   styles/                One stylesheet per area. All classes start with "ovh-"
 icon/, favicon/          Images bundled with the extension
@@ -34,7 +34,7 @@ tests/                   Unit tests for logic that does not need a browser
 
 - **ovice changed its layout and something stopped working:** start with `src/content/shared/ovice-page.js`.
 - **Add an on/off setting:** create a file like `space-settings/coordinate-url.js` and add it to `TOGGLES` in `space-settings/index.js`.
-- **Show a notice after an update:** add the text to `onboarding/notices.js` under the new extension version. It is shown only while `version` in `manifest.json` is exactly the same, so also add it to a later patch version if people who skipped a version should see it.
+- **Show a notice after an update:** add the text to `onboarding/notices.js` under the new extension version. Keep the older notices: unread ones are shown one at a time, oldest first, even to people who skipped a version. People who installed the extension later only see notices for versions after the one they installed.
 - **Add a built-in reaction:** add it to `PRESETS` in `reactions/catalog.js`, and its images to `icon/` and the [assets repository](https://github.com/tanusuke11/chrome-extensions-assets).
 
 ## Saved data
@@ -42,7 +42,7 @@ tests/                   Unit tests for logic that does not need a browser
 Settings are saved in `chrome.storage.local`. Each key starts with the storage version, such as `2.0.0/reactions`. The keys and the version are defined in `src/shared/storage-keys.js`.
 
 - The storage version is separate from the extension version. Change it only when the new version cannot read the old data. Settings then return to their defaults unless you copy them from the old keys.
-- The notice is marked as read after every topic's button is pressed at least once and the total, including "close", reaches the number of topics plus one (`onboarding/progress.js`). This is saved per extension version, not per storage version. To see it again, run `chrome.storage.local.remove(['2.0.0/seenOnboarding', '2.0.0/onboardingClicks'])` in the service worker console.
+- The notice is marked as read after every topic's button is pressed at least once and the total, including "close", reaches the number of topics plus one (`onboarding/progress.js`). Until then, the matching settings tabs show a "New" label (`onboarding/new-label.js`), and clicking those tabs counts as pressing the topic's button. This is saved per extension version, not per storage version. To see it again, reload the ovice tab after running `chrome.storage.local.remove(['2.0.0/seenOnboarding', '2.0.0/onboardingClicks'])` in the service worker console.
 
 ## Files that must stay
 

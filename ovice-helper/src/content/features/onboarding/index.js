@@ -1,20 +1,18 @@
-// 拡張機能の版と一致する案内を、既読になるまで出す
+// まだ読んでいない案内を、版の古い順に 1 つずつ、既読になるまで出す
 
-import { onboardingClicksKey, seenOnboardingKey } from '../../../shared/storage-keys.js';
+import { INSTALLED_VERSION_KEY, onboardingClicksKey, seenOnboardingKey } from '../../../shared/storage-keys.js';
 import { createElement, placeHorizontally } from '../../shared/dom.js';
 import { loadValue, onValueChange, saveValue } from '../../shared/storage.js';
+import { hideNewLabels, showNewLabels } from './new-label.js';
 import { NOTICES } from './notices.js';
 import { CLOSE, isSeen } from './progress.js';
+import { selectNoticeVersion } from './select-notice.js';
 
 const PLACE_INTERVAL_MS = 500;
 // リアクションバーとの間（矢印の分）
 const GAP = 14;
 
-const { version } = chrome.runtime.getManifest();
-const topics = NOTICES[version];
-const seenKey = seenOnboardingKey(version);
-const clicksKey = onboardingClicksKey(version);
-
+let noticeVersion;
 let guide = null;
 let timer = 0;
 
@@ -27,11 +25,13 @@ function hide() {
 
 /** @param {string} button 項目の id か CLOSE */
 async function recordClick(button) {
+  const clicksKey = onboardingClicksKey(noticeVersion);
+  const topicIds = NOTICES[noticeVersion].map(({ id }) => id);
   try {
     const clicks = { ...(await loadValue(clicksKey)) };
     clicks[button] = (clicks[button] ?? 0) + 1;
     await saveValue(clicksKey, clicks);
-    if (isSeen(clicks, topics.map(({ id }) => id))) await saveValue(seenKey, true);
+    if (isSeen(clicks, topicIds)) await saveValue(seenOnboardingKey(noticeVersion), true);
   } catch (error) {
     console.warn('ovice-helper: 案内の状態を保存できませんでした', error);
   }
@@ -66,7 +66,7 @@ function createGuide() {
       attributes: { role: 'dialog', 'aria-label': '拡張機能「ovice helper」からのお知らせ' },
     },
     header,
-    createElement('div', { className: 'ovh-guide-topics' }, ...topics.map(createTopic)),
+    createElement('div', { className: 'ovh-guide-topics' }, ...NOTICES[noticeVersion].map(createTopic)),
     createElement('footer', { className: 'ovh-guide-footer' }, createButton(CLOSE, '閉じる'))
   );
 }
@@ -97,10 +97,31 @@ function show() {
   place();
 }
 
+/** @returns {Promise<string | undefined>} 出す案内の版 */
+async function findNoticeVersion() {
+  const versions = Object.keys(NOTICES);
+  const isRead = await Promise.all(versions.map((version) => loadValue(seenOnboardingKey(version))));
+  return selectNoticeVersion({
+    versions,
+    current: chrome.runtime.getManifest().version,
+    installed: await loadValue(INSTALLED_VERSION_KEY),
+    seen: versions.filter((_, i) => isRead[i]),
+  });
+}
+
 export async function start() {
-  if (!topics) return;
-  const update = (seen) => (seen ? hide() : show());
+  // 続きの案内があっても、既読にした直後には出さず、次に開いたときに出す
+  noticeVersion = await findNoticeVersion();
+  if (!noticeVersion) return;
   // ほかのタブで既読になったときは、こちらも閉じる
-  onValueChange(seenKey, update);
-  update(await loadValue(seenKey));
+  const showAll = () => {
+    show();
+    showNewLabels(NOTICES[noticeVersion].map(({ id }) => id), recordClick);
+  };
+  const hideAll = () => {
+    hide();
+    hideNewLabels();
+  };
+  onValueChange(seenOnboardingKey(noticeVersion), (seen) => (seen ? hideAll() : showAll()));
+  showAll();
 }

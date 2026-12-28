@@ -17,3 +17,6 @@ export const seenOnboardingKey = (extensionVersion) => `${extensionVersion}/seen
 
 /** 案内のボタンを押した回数 */
 export const onboardingClicksKey = (extensionVersion) => `${extensionVersion}/onboardingClicks`;
+
+/** 初めて入れたときの拡張機能の版。更新しても変わらないため、版ごとに分けない */
+export const INSTALLED_VERSION_KEY = 'installedVersion';

@@ -4,6 +4,7 @@ export const SELECTORS = {
   statusMenuButton: '[aria-label="status-menu"]',
   reactionsMenuButton: '[aria-label="reactions-menu"]',
   settingsButton: 'button[aria-label="settings"]',
+  // タブの目印は styles/onboarding.css にも書いてある
   reactionSettingsTab: '[data-testid="reaction-settings"]',
   spaceSettingsTab: '[data-testid="space-settings"]',
   // 設定画面の中身を見分ける目印。利用者の権限によって片方しか出ないことがある

@@ -1,4 +1,5 @@
-// 案内の文面。キーは拡張機能の版（manifest.json の version）で、同じ版のときだけ出す
+// 案内の文面。キーは、その変更を入れた拡張機能の版（manifest.json の version）。
+// 版を飛ばして更新した人にも出すため、古い版の案内も残しておく
 
 import { iconUrl } from '../../shared/assets.js';
 import { openReactionSettings } from '../reaction-settings/index.js';
