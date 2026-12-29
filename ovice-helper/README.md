@@ -12,8 +12,7 @@ Changes since 1.3.4.
 
 - Choose which reactions appear in the bar, reorder them, and add your own images, in the "ovice helper" section of ovice's reaction settings.
 - Choose a sound for each reaction, and one for text and images. These replace the single sound menu in the menu bar.
-- Skip the desktop app prompt and enter the space right away. Off by default.
-- Choose your status when entering a space: available (default), focus mode until you press the join button, or away without an icon on the map. The member list still shows that you are away.
+- Choose what happens when you enter a space: skip the desktop app prompt and confirm before entering (default), skip it and enter right away, or do nothing. While confirming, you can see who is in the space; your avatar is not on the map, you cannot hear others, and the user list shows you as away.
 - Hide your avatar and away memo from the map while you are away. The user list still shows them. On by default.
 - Hide your avatar from the map while your status is working. Others see you as available, not working, in the user list. Off by default.
 - While your avatar is hidden, a pin that only you can see shows where you are. Drag the pin to choose where you come back.
@@ -23,7 +22,7 @@ Changes since 1.3.4.
 - Send text with Cmd + Enter on a Mac, in addition to Ctrl + Enter.
 - Show a notice about what changed after an update, with a "New" label on the related settings tabs.
 
-The desktop app prompt, entry status, avatar, away dialog, and coordinate settings are in the "ovice helper" section of ovice's space settings.
+The entry, avatar, away dialog, and coordinate settings are in the "ovice helper" section of ovice's space settings.
 
 **Changed**
 

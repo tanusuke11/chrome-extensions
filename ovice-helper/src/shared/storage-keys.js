@@ -8,8 +8,7 @@ const versioned = (name) => `${STORAGE_VERSION}/${name}`;
 export const STORAGE_KEYS = {
   reactions: versioned('reactions'),
   messageSound: versioned('messageSound'),
-  skipDesktopAppPrompt: versioned('skipDesktopAppPrompt'),
-  entryStatus: versioned('entryStatus'),
+  entryAction: versioned('entryAction'),
   transparentAwayAvatar: versioned('transparentAwayAvatar'),
   translucentAwayDialog: versioned('translucentAwayDialog'),
   transparentWorkingAvatar: versioned('transparentWorkingAvatar'),

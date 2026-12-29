@@ -1,42 +1,66 @@
-/* 集中モードで入室したときの「参加する」。後ろの操作を止めないよう、幕は付けない */
+/* 入室前の確認バー。参加者を見やすいよう、画面の下に寄せて小さく出す */
 .ovh-join {
   position: fixed;
-  top: 72px;
+  bottom: 24px;
   left: 50%;
-  z-index: 1000;
+  z-index: 1300;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 24px;
   box-sizing: border-box;
   width: max-content;
   max-width: calc(100vw - 32px);
-  padding: 12px 16px;
+  padding: 14px 16px 14px 20px;
   transform: translateX(-50%);
   border-radius: 8px;
   font-size: 13px;
   line-height: 1.6;
   color: white;
   background: #0f5987;
+  user-select: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+/* 離席できず作業中のまま確認するときは ovice のメニューバーが出ているため、その上に置く */
+body:not(:has([data-testid='back-from-break-button'])) > .ovh-join:has(.ovh-join-button:enabled) {
+  bottom: 88px;
 }
 .ovh-join p {
   margin: 0;
 }
 .ovh-join-button {
   flex: 0 0 auto;
-  padding: 6px 16px;
+  padding: 12px 32px;
   border: 0;
   border-radius: 6px;
   font: inherit;
+  font-size: 16px;
   font-weight: 600;
   color: #0f5987;
   background: white;
   cursor: pointer;
 }
-.ovh-join-button:hover {
+/* バー全体が押せることを、ボタンの上でなくても分かるようにする */
+.ovh-join:has(.ovh-join-button:enabled) {
+  cursor: pointer;
+}
+.ovh-join:has(.ovh-join-button:enabled):hover {
+  background: #1a6d9f;
+}
+.ovh-join:hover .ovh-join-button:enabled {
   background: #e6f0f5;
 }
-/* 小さい画面で重なるため、更新の案内は「参加する」のあとに出す */
+.ovh-join-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* 確認の間は、ovice の離席中のダイアログを隠す。幕は、マップを誤って操作しないよう透明にして残す */
+body:has(> .ovh-join) [role='dialog']:has([data-testid='back-from-break-button']) {
+  visibility: hidden !important;
+}
+body:has(> .ovh-join) [aria-hidden='true']:has(+ [role='dialog'] [data-testid='back-from-break-button']) {
+  opacity: 0 !important;
+}
+/* 小さい画面で重なるため、更新の案内は入室したあとに出す */
 body:has(> .ovh-join) .ovh-guide {
   visibility: hidden;
 }

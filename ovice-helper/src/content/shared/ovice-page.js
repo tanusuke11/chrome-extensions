@@ -78,7 +78,7 @@ export async function fetchSpaceId() {
   return id;
 }
 
-// 集中モードにしているスペースの番号の一覧。半透明の表示・マイク・周りの声は、ovice がこれを見て切り替える
+// 作業中にしているスペースの番号の一覧。半透明の表示・マイク・周りの声は、ovice がこれを見て切り替える
 const FOCUS_MODE_KEY = 'space_busy';
 
 function readFocusSpaceIds() {
@@ -102,6 +102,9 @@ export function setFocusMode(spaceId, enabled) {
 
 // 離席する前に確かめる画面を出すか
 const CONFIRM_AWAY_KEY = 'confirm-away';
+// 入室するまでと、入室してから離席中になるまでの、それぞれの待つ長さ
+const ENTER_TIMEOUT_MS = 30000;
+const LEAVE_TIMEOUT_MS = 8000;
 
 /**
  * 自分のアバターをマップで透明にする。実際の処理は page/bridge.js が行う
@@ -115,33 +118,48 @@ export function hideAvatar({ away, working }) {
   return isDone;
 }
 
+export const findReturnButton = () => document.querySelector(SELECTORS.returnFromAwayButton);
+
 /**
  * 離席中にする。ovice のショートカット（Shift + A）を代わりに押す。
  * 入室してメニューバーが出るまで効かないため、離席中の画面が出るまで繰り返す。
- * ミーティングルームの中では別の操作（一時退席）になるため、押さない。入ると集中モードも終わる
- * @param {number} spaceId 集中モードで入室したスペース
+ * ミーティングルームの中では別の操作（一時退席）になるため、押さない。入ると作業中も終わる
+ * @param {number} spaceId 作業中で入室したスペース
  * @returns {Promise<boolean>} 離席中になったか
  */
 export async function goAway(spaceId) {
-  const isAway = () => document.querySelector(SELECTORS.returnFromAwayButton) !== null;
-  // 返事がないときは、マップにアイコンを残さないよう離席しない
-  if (document.dispatchEvent(new CustomEvent('ovice-helper:hide-away-icon', { cancelable: true }))) {
-    console.warn('ovice-helper: page/bridge.js が古いため離席しません。拡張機能を読み込み直してください');
-    return false;
-  }
+  const isAway = () => findReturnButton() !== null;
   const confirmAway = localStorage.getItem(CONFIRM_AWAY_KEY);
   writeLocalStorage(CONFIRM_AWAY_KEY, 'false');
+  let requestedAt = -Infinity;
+  const onRequested = () => {
+    requestedAt = Date.now();
+  };
+  // 途中で再読み込みしたりタブを閉じたりしても、利用者の設定を元に戻す
+  const restoreConfirmAway = () => writeLocalStorage(CONFIRM_AWAY_KEY, confirmAway);
+  window.addEventListener('pagehide', restoreConfirmAway);
+  document.addEventListener('ovice-helper:away-requested', onRequested);
   try {
-    for (let i = 0; i < 40 && !isAway(); i++) {
-      if (isInMeetingRoom() || !isFocusMode(spaceId)) break;
-      // 通信の返事を待つ間に重ねて押さないよう、1 秒ごとにする
-      if (i % 5 === 0 && findMenuBar()) {
+    // 作業中で見えている時間を短くするため、入室した瞬間に効くよう細かく試す
+    let deadline = Date.now() + ENTER_TIMEOUT_MS;
+    let hasEntered = false;
+    while (!isAway() && Date.now() < deadline && isFocusMode(spaceId)) {
+      const canPress = findMenuBar() !== null;
+      if (canPress && !hasEntered) {
+        hasEntered = true;
+        deadline = Date.now() + LEAVE_TIMEOUT_MS;
+      }
+      // 前回ミーティングルームにいた記録は、入室してしばらくすると書き直されるため、それまで待つ。
+      // 通信の返事を待つ間は、重ねて押さない
+      if (canPress && !isInMeetingRoom() && Date.now() - requestedAt > 3000) {
         document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'A', code: 'KeyA', shiftKey: true, bubbles: true }));
       }
-      await new Promise((resolve) => setTimeout(resolve, 200));
+      await new Promise((resolve) => setTimeout(resolve, 50));
     }
     return isAway();
   } finally {
-    writeLocalStorage(CONFIRM_AWAY_KEY, confirmAway);
+    document.removeEventListener('ovice-helper:away-requested', onRequested);
+    window.removeEventListener('pagehide', restoreConfirmAway);
+    restoreConfirmAway();
   }
 }

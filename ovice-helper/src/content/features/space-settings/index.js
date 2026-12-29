@@ -6,7 +6,7 @@ import { loadValue, onValueChange, saveValue } from '../../shared/storage.js';
 import { transparentAwayAvatar, transparentWorkingAvatar } from './avatar.js';
 import { translucentAwayDialog } from './away-dialog.js';
 import { coordinateUrl } from './coordinate-url.js';
-import { desktopAppPrompt, statusOnEntry } from './entry.js';
+import { actionOnEntry } from './entry.js';
 
 const SECTION_ID = 'ovice-helper-space-settings';
 
@@ -30,8 +30,7 @@ const SECTION_ID = 'ovice-helper-space-settings';
 
 /** @type {(Toggle | Choice)[]} */
 const SETTINGS = [
-  desktopAppPrompt,
-  statusOnEntry,
+  actionOnEntry,
   transparentAwayAvatar,
   translucentAwayDialog,
   transparentWorkingAvatar,
