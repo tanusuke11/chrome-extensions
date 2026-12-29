@@ -17,6 +17,9 @@
   cursor: pointer;
   user-select: none;
 }
+.ovh-reaction {
+  width: 36px;
+}
 .ovh-reaction > img {
   width: 28px;
   height: 28px;
