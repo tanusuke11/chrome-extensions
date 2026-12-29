@@ -104,6 +104,18 @@ export function setFocusMode(spaceId, enabled) {
 const CONFIRM_AWAY_KEY = 'confirm-away';
 
 /**
+ * 自分のアバターをマップで透明にする。実際の処理は page/bridge.js が行う
+ * @param {{ away: boolean, working: boolean }} targets 離席中と作業中のそれぞれで、透明にするか
+ * @returns {boolean} 切り替えられたか。拡張機能を読み込み直す前など、page/bridge.js が古いと false
+ */
+export function hideAvatar({ away, working }) {
+  const detail = [away && 'away', working && 'working'].filter(Boolean).join(' ');
+  const isDone = !document.dispatchEvent(new CustomEvent('ovice-helper:hide-avatar', { detail, cancelable: true }));
+  if (!isDone) console.warn('ovice-helper: page/bridge.js が古いため動きません。拡張機能を読み込み直してください');
+  return isDone;
+}
+
+/**
  * 離席中にする。ovice のショートカット（Shift + A）を代わりに押す。
  * 入室してメニューバーが出るまで効かないため、離席中の画面が出るまで繰り返す。
  * ミーティングルームの中では別の操作（一時退席）になるため、押さない。入ると集中モードも終わる
