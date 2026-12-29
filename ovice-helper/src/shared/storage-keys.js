@@ -9,6 +9,7 @@ export const STORAGE_KEYS = {
   reactions: versioned('reactions'),
   messageSound: versioned('messageSound'),
   skipDesktopAppPrompt: versioned('skipDesktopAppPrompt'),
+  entryStatus: versioned('entryStatus'),
   showCoordinateUrl: versioned('showCoordinateUrl'),
 };
 

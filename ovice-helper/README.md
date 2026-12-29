@@ -12,12 +12,13 @@ Changes since 1.3.4.
 
 - Choose which reactions appear in the bar, reorder them, and add your own images, in the "ovice helper" section of ovice's reaction settings.
 - Choose a sound for each reaction, and one for text and images. These replace the single sound menu in the menu bar.
-- Skip the desktop app prompt when entering a space. On by default.
+- Skip the desktop app prompt and enter the space right away. Off by default.
+- Choose your status when entering a space: available (default), focus mode until you press the join button, or away without an icon on the map. The member list still shows that you are away.
 - Show coordinates such as `@1500,100` in the URL instead of `@pos-xxxxxxx`. On by default, except in meeting rooms.
 - Send text with Cmd + Enter on a Mac, in addition to Ctrl + Enter.
 - Show a notice about what changed after an update, with a "New" label on the related settings tabs.
 
-The desktop app prompt and coordinate settings are in the "ovice helper" section of ovice's space settings.
+The desktop app prompt, entry status, and coordinate settings are in the "ovice helper" section of ovice's space settings.
 
 **Changed**
 
@@ -65,7 +66,7 @@ tests/                   Unit tests for logic that does not need a browser
 ## Common changes
 
 - **ovice changed its layout and something stopped working:** start with `src/content/shared/ovice-page.js`.
-- **Add an on/off setting:** create a file like `space-settings/coordinate-url.js` and add it to `TOGGLES` in `space-settings/index.js`.
+- **Add an on/off setting:** create a file like `space-settings/coordinate-url.js` and add it to `SETTINGS` in `space-settings/index.js`.
 - **Show a notice after an update:** add the text to `onboarding/notices.js` under the new extension version. Keep the older notices: unread ones are shown one at a time, oldest first, even to people who skipped a version. People who installed the extension later only see notices for versions after the one they installed.
 - **Add a built-in reaction:** add it to `PRESETS` in `reactions/catalog.js`, and its images to `icon/` and the [assets repository](https://github.com/tanusuke11/chrome-extensions-assets).
 

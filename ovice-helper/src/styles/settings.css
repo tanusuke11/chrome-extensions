@@ -207,6 +207,35 @@
   gap: 12px;
   padding: 10px 0 10px 20px;
 }
+.ovh-settings .ovh-choice {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 0 10px 20px;
+  border: 0;
+}
+.ovh-choice legend {
+  padding: 0;
+}
+.ovh-choice-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #52575c;
+  cursor: pointer;
+}
+.ovh-choice-option input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: #0f5987;
+}
+.ovh-choice-option .ovh-toggle-note {
+  display: block;
+}
 .ovh-toggle .ovh-switch {
   margin-top: 3px;
 }

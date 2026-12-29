@@ -38,7 +38,7 @@
     {
       "matches": ["https://app.ovice.com/*", "https://*.ovice.in/*"],
       "js": ["src/content/loader.js"],
-      "css": ["src/styles/menu-bar.css", "src/styles/settings.css", "src/styles/onboarding.css", "src/styles/meeting-overlay.css"]
+      "css": ["src/styles/menu-bar.css", "src/styles/settings.css", "src/styles/onboarding.css", "src/styles/meeting-overlay.css", "src/styles/join.css"]
     }
   ],
   "web_accessible_resources": [

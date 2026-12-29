@@ -32,9 +32,9 @@ export const NOTICES = {
     },
     {
       id: 'spaceSettings',
-      title: '入室時のアプリの案内を省きます',
+      title: '入室時の動きを選べます',
       html: `
-        <p>デスクトップアプリの案内を出さず、「ブラウザでの利用を継続」を自動で選びます。止めるときは、「スペース設定」の「ovice helper」でオフにしてください。</p>`,
+        <p>「スペース設定」の「ovice helper」で、デスクトップアプリの案内を省略できます。入室時のステータスも、通常・集中モード・離席中から選べます。</p>`,
       action: { label: 'スペース設定を開く', run: openSpaceSettings },
     },
   ],
