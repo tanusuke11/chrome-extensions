@@ -3,6 +3,7 @@ const features = {
   リアクションバー: () => import('./features/menu-bar/index.js'),
   リアクション設定: () => import('./features/reaction-settings/index.js'),
   スペース設定: () => import('./features/space-settings/index.js'),
+  離席中のスクロール: () => import('./features/away-scroll/index.js'),
   更新の案内: () => import('./features/onboarding/index.js'),
 };
 

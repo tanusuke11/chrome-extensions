@@ -17,6 +17,10 @@ export const SELECTORS = {
   entryPrompt: '[data-testid="continue-in-web"], [data-testid="click-to-start"]',
 };
 
+/** 離席中のダイアログと、その後ろで画面全体を暗くする幕 */
+export const AWAY_DIALOG = `[role='dialog']:has(${SELECTORS.returnFromAwayButton})`;
+export const AWAY_BACKDROP = `[aria-hidden='true']:has(+ [role='dialog'] ${SELECTORS.returnFromAwayButton})`;
+
 /** 画面下のメニューバー。ovice が作り直すことがあるため、使うたびに探す */
 export const findMenuBar = () => document.querySelector(SELECTORS.statusMenuButton)?.parentElement ?? null;
 

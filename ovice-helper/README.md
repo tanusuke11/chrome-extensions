@@ -14,6 +14,7 @@ Changes since 1.3.4.
 - Choose a sound for each reaction, and one for text and images. These replace the single sound menu in the menu bar.
 - Skip the desktop app prompt and enter the space right away. Off by default.
 - Choose your status when entering a space: available (default), focus mode until you press the join button, or away without an icon on the map. The member list still shows that you are away.
+- Scroll and zoom the map while you are away.
 - Show coordinates such as `@1500,100` in the URL instead of `@pos-xxxxxxx`. On by default, except in meeting rooms.
 - Send text with Cmd + Enter on a Mac, in addition to Ctrl + Enter.
 - Show a notice about what changed after an update, with a "New" label on the related settings tabs.
