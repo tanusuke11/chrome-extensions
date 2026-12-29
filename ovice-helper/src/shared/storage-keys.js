@@ -10,6 +10,7 @@ export const STORAGE_KEYS = {
   messageSound: versioned('messageSound'),
   skipDesktopAppPrompt: versioned('skipDesktopAppPrompt'),
   entryStatus: versioned('entryStatus'),
+  translucentAwayDialog: versioned('translucentAwayDialog'),
   showCoordinateUrl: versioned('showCoordinateUrl'),
 };
 
